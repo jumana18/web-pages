@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshCart Header</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <style>
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+      .search-bar {
+        flex-grow: 1;
+      }
+      .badge {
+        font-size: 0.7rem;
+      }
+      .nav-link {
+        font-weight: 500;
+      }
+
+      .hero {
+        background-color: #dff0e4;
+        border-radius: 12px;
+        padding: 50px 20px;
+        min-height: 400px;
+      }
+      .hero-badge {
+        background: #ffd700;
+        color: #000;
+        font-weight: 600;
+        font-size: 0.8rem;
+        border-radius: 20px;
+        padding: 4px 10px;
+        display: inline-block;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #0b2c3d;
+      }
+      .hero-text {
+        font-size: 1rem;
+        color: #335;
+      }
+      .hero-img {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+      .floating-card {
+        position: absolute;
+        background: #fff;
+        padding: 10px 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        font-size: 0.85rem;
+      }
+      .floating-top {
+        top: 15%;
+        left: 65%;
+      }
+      .floating-middle {
+        bottom: 15%;
+        left: 60%;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 1.8rem;
+        }
+      }
+
+      .product-card {
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 15px;
+        position: relative;
+        transition: 0.3s;
+        text-align: center;
+      }
+      .product-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-img {
+        max-height: 180px;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+      .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #222;
+      }
+      .old-price {
+        text-decoration: line-through;
+        color: gray;
+        margin-left: 5px;
+      }
+      .badge-custom {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+      .rating i {
+        color: #ffc107;
+      }
+
+      .product-card {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        background: #fff;
+      }
+      .product-card img {
+        max-height: 150px;
+        object-fit: contain;
+      }
+      .product-card-action {
+        display: block;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+      }
+      .product-card-action i {
+        font-size: 18px;
+        color: #333;
+        margin: 0 8px;
+        cursor: pointer;
+      }
+      .product-card-action i:hover {
+        color: #007bff;
+      }
+      .deal-banner {
+        background: url(https://firehouseroastery.com/wp-content/uploads/2023/12/Organic-Coffee-Prescott-AZ.webp);
+        color: white;
+        border-radius: 10px;
+        padding: 40px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .deal-banner h3 {
+        font-weight: bold;
+      }
+      .deal-banner .btn {
+        background: #28a745;
+        color: #fff;
+      }
+      .icon {
+        color: #28a745;
+        font-size: 40px;
+      }
+      h6 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+      .news {
+        background-color: rgb(240, 240, 240);
+      }
+      footer {
+        background: #f8f9fa;
+        font-size: 14px;
+        color: #555;
+      }
+
+      footer h6 {
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      footer a {
+        color: #555;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 6px;
+        transition: color 0.2s ease-in-out;
+      }
+
+      footer a:hover {
+        color: #198754; /* Bootstrap green */
+      }
+
+      footer .social-icons img {
+        margin: 0 5px;
+        transition: transform 0.2s;
+      }
+
+      footer .social-icons img:hover {
+        transform: scale(1.1);
+      }
+
+      .product-card {
+        overflow: hidden;
+      }
+
+      .overlay-icons {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      .product-card:hover .overlay-icons {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Offer Bar -->
+    <div class="bg-light text-center py-1 small">
+      Super Value Deals - Save more with coupons
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <i class="bi bi-cart-check text-success me-2"></i> FreshCart
+        </a>
+
+        <!-- Toggler for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <!-- Search bar -->
+          <form class="d-flex mx-lg-3 my-2 my-lg-0 search-bar">
+            <input
+              class="form-control"
+              type="search"
+              placeholder="Search for products"
+            />
+            <button class="btn btn-outline-secondary" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <!-- Location button -->
+          <button class="btn btn-outline-secondary ms-lg-2 my-2 my-lg-0">
+            <i class="bi bi-geo-alt"></i> Location
+          </button>
+
+          <!-- Icons -->
+          <ul class="navbar-nav ms-auto d-flex flex-row align-items-center">
+            <li class="nav-item me-3">
+              <a class="nav-link position-relative" href="#">
+                <i class="bi bi-heart"></i>
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"
+                  >4</span
+                >
+              </a>
+            </li>
+            <li class="nav-item me-3">
+              <a class="nav-link" href="#"><i class="bi bi-person"></i></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="#">
+                <i class="bi bi-bag"></i>
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"
+                  >5</span
+                >
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Navigation Menu -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white border-top shadow-sm"
+    >
+      <div class="container">
+        <!-- Toggler for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuNavbar">
+          <!-- All Departments button -->
+          <button class="btn btn-success me-lg-3 my-2 my-lg-0">
+            <i class="bi bi-grid"></i> All Departments
+          </button>
+
+          <!-- Menu items -->
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown"
+                >Home</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Home Default</a></li>
+                <li><a class="dropdown-item" href="#">Home Modern</a></li>
+                <li><a class="dropdown-item" href="#">Home Creative</a></li>
+                <li><a class="dropdown-item" href="#">Home Local Store</a></li>
+                <li><a class="dropdown-item" href="#">Home Minimalist</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown"
+                >Shop</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">shop Grid-Fliter</a></li>
+                <li>
+                  <a class="dropdown-item" href="#">shop Grid-3 column</a>
+                </li>
+                <li><a class="dropdown-item" href="#">shop List-Fliter</a></li>
+                <li><a class="dropdown-item" href="#">Shop-Fliter</a></li>
+                <li><a class="dropdown-item" href="#">Shop Wide</a></li>
+                <li><a class="dropdown-item" href="#">Shop Single</a></li>
+                <li><a class="dropdown-item" href="#">Shop Single v2</a></li>
+                <li><a class="dropdown-item" href="#">Shop Wishilist</a></li>
+                <li><a class="dropdown-item" href="#">Shop Cart</a></li>
+                <li><a class="dropdown-item" href="#">Shop Checkout</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown"
+                >Stores</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Store List</a></li>
+                <li><a class="dropdown-item" href="#">Store Grid</a></li>
+                <li><a class="dropdown-item" href="#">Store Single</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Mega menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Pages</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Account</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Docs</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <!-- Carousel -->
+      <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide-to="0"
+            class="active"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide-to="1"
+          ></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row align-items-center hero position-relative">
+              <!-- Left Content -->
+              <div class="col-md-6">
+                <p class="hero-text">
+                  Introduced a new model for online grocery shopping <br />
+                  and convenient home delivery.
+                </p>
+                <span class="hero-badge">Opening Sale Discount 50%</span>
+                <h1 class="hero-title mt-3">
+                  SuperMarket For <br />
+                  Fresh Grocery
+                </h1>
+                <a href="#" class="btn btn-dark mt-3">Show Now →</a>
+              </div>
+
+              <!-- Right Content -->
+              <div class="col-md-6 position-relative text-center">
+                <img
+                  src="https://static.vecteezy.com/system/resources/thumbnails/002/871/550/small_2x/young-girl-holding-a-bag-of-freshly-bought-vegetables-on-a-green-background-photo.jpg"
+                  alt="Grocery Girl"
+                  class="hero-img"
+                />
+
+                <!-- Floating Cards -->
+                <div class="floating-card floating-top">
+                  <b>🥝 Kiwi - 4 pcs</b><br />
+                  ⭐ 4.9 (2460 reviews)
+                </div>
+                <div class="floating-card floating-middle">
+                  ✅ Delivery Done!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="row align-items-center hero position-relative">
+              <div class="col-md-6">
+                <span class="hero-badge">Special Offer 30%</span>
+                <h1 class="hero-title mt-3">
+                  Free Shipping on orders over
+                  <span class="text-primary"> $100</span>
+                </h1>
+                <p class="hero-text">
+                  Free Shipping to First-Time Customers Only, After promotions
+                  and discounts are applied.
+                </p>
+                <a href="#" class="btn btn-dark mt-3">Shop Now →</a>
+              </div>
+              <div class="col-md-6 position-relative text-center">
+                <img
+                  src="https://imgix.bustle.com/uploads/image/2021/3/4/f9e1bf81-3be9-45b2-ac52-1f01e6535031-bag.jpg"
+                  alt="Fruits"
+                  class="hero-img"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container py-5">
+      <!-- Featured Categories -->
+      <h4 class="mb-4">Featured Categories</h4>
+      <div class="row text-center">
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://www.expressluv.com/cdn/shop/products/Admirable_Himalaya_Baby_Care_Set_with_Hi..._1400.jpg?v=1551918256"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Baby Care</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://thumbs.dreamstime.com/b/meat-fish-23736975.jpg"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Chicken, Meat & Fish</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://m.media-amazon.com/images/I/61012VrK1OL.jpg"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Cleaning Essentials</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://herbalstrategi.com/cdn/shop/products/Natural-Pet-Care-Product-_Pack-of-3.jpg?v=1652169192&width=1500"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Pet Care</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://freshsensations.com.au/cdn/shop/products/VegetableBox2.png?v=1643769484"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Fruits & Vegetables</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <div class="category-card p-3 border rounded">
+            <img
+              src="https://www.jiomart.com/images/product/original/rvi5d8uziw/snack-ok-please-3-in-1-mid-meal-munchies-combo-pack-of-3-product-images-orvi5d8uziw-p593819402-0-202209161753.jpg?im=Resize=(420,420)"
+              class="img-fluid mb-2"
+              alt=""
+            />
+            <p>Snack&Munchies</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Section -->
+      <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+          <div class="promo-banner">
+            <div>
+              <img
+                src="https://ucfhealth.com/wp-content/uploads/2015/02/SuperFoods-Bag.png"
+                alt="fruits"
+              />
+              <h5>Fruits & Vegetables</h5>
+              <p>Get Upto 30% Off</p>
+              <button class="btn btn-dark">Shop Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="promo-banner">
+            <img
+              src="https://i.ytimg.com/vi/ylR-18gjpIE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAoWCA8Q-JOB3mQqGChYq4llGAHyQ"
+              alt="buns"
+            />
+            <h5>Freshly Baked Buns</h5>
+            <p>Get Upto 25% Off</p>
+            <button class="btn btn-dark">Shop Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h3 class="mb-4">Popular Products</h3>
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-danger badge-custom">Sale 10%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-1.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Snack & Munchies</p>
+            <h6 class="fw-bold">Haldiram's Sev Bhujia</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-2.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Bakery & Biscuits</p>
+            <h6 class="fw-bold">NutriChoice Digestive</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$35 <span class="old-price">$39</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+          
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom"
+              >Buy 1 Get $4 Off</span
+            >
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-3.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Bakery & Biscuits</p>
+            <h6 class="fw-bold">Cadbury 5 Star Chocolate</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$35 <span class="old-price">$39</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+          
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-danger badge-custom">Sale 10%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-4.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Snack & Munchies</p>
+            <h6 class="fw-bold">Onion Flavour Potato</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$ <span class="old-price">$39</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+         
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom">35%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-5.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Snack & Munchies</p>
+            <h6 class="fw-bold">Onion Flavour Potato</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$35 <span class="old-price">$39</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+          
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom"
+              >Buy 1 Get $4 Off</span
+            >
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-3.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Bakery & Biscuits</p>
+            <h6 class="fw-bold">Cadbury 5 Star Chocolate</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$35 <span class="old-price">$39</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+        
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-danger badge-custom">Sale 10%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-1.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Snack & Munchies</p>
+            <h6 class="fw-bold">Haldiram's Sev Bhujia</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+           
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom">40%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-6.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Dairy, Bread & Eggs</p>
+            <h6 class="fw-bold">Blueberry Greek Yogurt</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+         
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-7.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+
+            <p class="text-muted mt-2 mb-1">Dairy, Bread & Eggs</p>
+            <h6 class="fw-bold">Britannia Cheese Slices</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+        
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom">15%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-8.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Instant Food</p>
+            <h6 class="fw-bold">Kellogg's Original Cereals</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+           
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-9.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <p class="text-muted mt-2 mb-1">Snack & Munchies</p>
+            <h6 class="fw-bold">Slurrp Millet Chocolate</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+          
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="product-card">
+            <span class="badge bg-warning text-dark badge-custom">25%</span>
+            <img
+              src="https://freshcart-next-js-template.netlify.app/images/products/product-img-10.jpg"
+              class="img-fluid product-img"
+              alt="Product"
+            />
+            <div class="overlay-icons">
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-heart"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-light btn-sm m-1">
+                <i class="bi bi-arrow-left-right"></i>
+              </button>
+            </div>
+            <p class="text-muted mt-2 mb-1">Dairy, Bread & Eggs</p>
+            <h6 class="fw-bold">Amul Butter - 500 g</h6>
+            <div class="rating mb-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-alt"></i>
+              <span class="text-muted">(4.3)</span>
+            </div>
+            <p class="price">$21.6 <span class="old-price">$24</span></p>
+            <button class="btn btn-success btn-sm">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h3 mb-4>Daily Best Sells</h3>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="deal-banner">
+            <h3>100% Organic Coffee Beans.</h3>
+            <p>Get the best deal before close.</p>
+            <a href="#" class="btn btn-success">Shop Now →</a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-4">
+            <!-- Product 1 -->
+            <div class="col-md-4">
+              <div class="product-card">
+                <img
+                  src="https://freshcart-next-js-template.netlify.app/images/products/product-img-11.jpg"
+                  class="img-fluid mb-2"
+                  alt="Coffee"
+                />
+                    <div class="overlay-icons">
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-heart"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-eye"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-arrow-left-right"></i></button>
+    </div>
+                <h6>Tea, Coffee & Drinks</h6>
+                <p><strong>$13.5</strong> <del>$18</del></p>
+                <button class="btn btn-success w-100 mb-2">
+                  + Add to cart
+                </button>
+                <small>1131 Days 12 Hours 2 Mins 1 Sec</small>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-md-4">
+              <div class="product-card">
+                <img
+                  src="https://freshcart-next-js-template.netlify.app/images/products/product-img-12.jpg"
+                  class="img-fluid mb-2"
+                  alt="Tomatoes"
+                />
+                  <div class="overlay-icons">
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-heart"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-eye"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-arrow-left-right"></i></button>
+    </div>
+                <h6>Fruits & Vegetables</h6>
+                <p><strong>$13.5</strong> <del>$18</del></p>
+                <button class="btn btn-success w-100 mb-2">
+                  + Add to cart
+                </button>
+                <small>1131 Days 12 Hours 2 Mins 1 Sec</small>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-md-4">
+              <div class="product-card">
+                <img
+                  src="https://freshcart-next-js-template.netlify.app/images/products/product-img-13.jpg"
+                  class="img-fluid mb-2"
+                  alt="Pineapple"
+                />
+                  <div class="overlay-icons">
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-heart"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-eye"></i></button>
+      <button class="btn btn-light btn-sm m-1"><i class="bi bi-arrow-left-right"></i></button>
+    </div>
+                <h6>Fruits & Vegetables</h6>
+                <p><strong>$14.4</strong> <del>$18</del></p>
+                <button class="btn btn-success w-100 mb-2">
+                  + Add to cart
+                </button>
+                <small>1131 Days 12 Hours 2 Mins 1 Sec</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="row mt-5">
+        <div class="col-md-3">
+          <div>
+            <div class="icon">
+              <i class="bi bi-clock"></i>
+            </div>
+            <br />
+            <br />
+            <h6>10 minute grocery now</h6>
+            <p class="text-muted">
+              Get your order delivered to your doorstep at the earliest from
+              FreshCart pickup stores near you.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div>
+            <div class="icon">
+              <i class="bi bi-gift-fill"></i>
+            </div>
+            <br />
+            <br />
+
+            <h6>Best Prices & Offers</h6>
+            <p class="text-muted">
+              Cheaper prices than your local supermarket, great cashback offers
+              to top it off. Get best pricess & offers.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div>
+            <div class="icon">
+              <i class="bi bi-box-seam"></i>
+            </div>
+            <br />
+            <br />
+            <h6>Wide Assortment</h6>
+            <p class="text-muted">
+              Choose from 5000+ products across food, personal care, household,
+              bakery, veg and non-veg & other categories.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div>
+            <div class="icon">
+              <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <br />
+            <br />
+            <h6>Easy Returns</h6>
+
+            <p class="text-muted">
+              Not satisfied with a product? Return it at the doorstep & get a
+              refund within hours. No questions asked policy .
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-light pt-5">
+      <div class="container">
+        <div class="row">
+          <!-- Categories -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Categories</h6>
+            <ul class="list-unstyled">
+              <li><a href="#">Vegetables & Fruits</a></li>
+              <li><a href="#">Breakfast & instant food</a></li>
+              <li><a href="#">Bakery & Biscuits</a></li>
+              <li><a href="#">Atta, rice & dal</a></li>
+              <li><a href="#">Sauces & spreads</a></li>
+              <li><a href="#">Organic & gourmet</a></li>
+              <li><a href="#">Baby care</a></li>
+              <li><a href="#">Cleaning essentials</a></li>
+              <li><a href="#">Personal care</a></li>
+            </ul>
+          </div>
+
+          <!-- More Categories -->
+          <div class="col-md-2 mb-3">
+            <ul class="list-unstyled mt-4">
+              <li><a href="#">Dairy, bread & eggs</a></li>
+              <li><a href="#">Cold drinks & juices</a></li>
+              <li><a href="#">Tea, coffee & drinks</a></li>
+              <li><a href="#">Masala, oil & more</a></li>
+              <li><a href="#">Chicken, meat & fish</a></li>
+              <li><a href="#">Paan corner</a></li>
+              <li><a href="#">Pharma & wellness</a></li>
+              <li><a href="#">Home & office</a></li>
+              <li><a href="#">Pet care</a></li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Get to know us</h6>
+            <ul class="list-unstyled">
+              <li><a href="#">Company</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Our Value</a></li>
+            </ul>
+          </div>
+
+          <!-- Consumers -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">For Consumers</h6>
+            <ul class="list-unstyled">
+              <li><a href="#">Payments</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">Product Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shop Checkout</a></li>
+            </ul>
+          </div>
+
+          <!-- Shopper -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Become a Shopper</h6>
+            <ul class="list-unstyled">
+              <li><a href="#">Shopper Opportunities</a></li>
+              <li><a href="#">Become a Shopper</a></li>
+              <li><a href="#">Earnings</a></li>
+              <li><a href="#">Ideas & Guides</a></li>
+              <li><a href="#">New Retailers</a></li>
+            </ul>
+          </div>
+
+          <!-- Freshcart Programs -->
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Freshcart programs</h6>
+            <ul class="list-unstyled">
+              <li><a href="#">Freshcart programs</a></li>
+              <li><a href="#">Gift Cards</a></li>
+              <li><a href="#">Promos & Coupons</a></li>
+              <li><a href="#">Freshcart Ads</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Bottom Section -->
+        <div class="row align-items-center pb-3">
+          <div class="col-md-4">
+            <h6 class="fw-bold">Payment Partners</h6>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+              width="50"
+              alt="Visa"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg"
+              width="60"
+              alt="PayPal"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg"
+              width="60"
+              alt="Mastercard"
+            />
+          </div>
+
+          <div class="col-md-4 text-center">
+            <p class="mb-0">
+              Get deliveries with
+              <span class="fw-bold text-success">FreshCart</span>
+            </p>
+            <img
+              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+              width="130"
+              alt="App Store"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+              width="150"
+              alt="Google Play"
+            />
+          </div>
+
+          <div class="col-md-4 text-md-end text-center">
+            <p class="mb-1">Follow us on</p>
+            <a href="#"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                width="25"
+                alt="Facebook"
+            /></a>
+            <a href="#"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                width="25"
+                alt="Twitter"
+            /></a>
+            <a href="#"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733558.png"
+                width="25"
+                alt="Instagram"
+            /></a>
+          </div>
+        </div>
+
+        <div class="text-center py-3 border-top">
+          <small
+            >© 2022 - 2025 FreshCart eCommerce HTML Template. All rights
+            reserved. Powered by
+            <a href="#" class="text-success fw-bold">Codescandy</a>.</small
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
